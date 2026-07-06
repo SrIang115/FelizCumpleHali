@@ -1,0 +1,444 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #111;
+    overflow: hidden;
+}
+
+#game {
+    width: 1366px;
+    height: 768px;
+    background-image: url("assets/img/background.png");
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    position: relative;
+}
+
+/* ========================================================
+   VALORES NUEVOS DEL HUD (MANTENIDOS EXACTAMENTE)
+   ======================================================== */
+#hud {
+    position: absolute;
+    top: 1px;
+    left: 200px; /* Separación desde la orilla izquierda */
+    width: 520px; /* Tamaño de la barra del HUD */
+    z-index: 10;
+}
+
+/* ========================================================
+   ESTILOS GENERALES DE LAS PLANTAS
+   ======================================================== */
+.plant {
+    position: absolute;
+    height: auto;
+    z-index: 5;
+}
+
+/* ========================================================
+   MÓDULO "CARTA CAYENDO" (MANTENIDO EXACTAMENTE COMO LO TIENES)
+   ======================================================== */
+#letter-container {
+    position: absolute;
+    top: -1000px; /* Inicia oculta en el cielo */
+    
+    /* Tu ajuste perfecto a la derecha */
+    left: 950px; 
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 100;
+    
+  
+}
+
+#letter {
+    width: 100px; /* Tu tamaño ideal de carta */
+    cursor: pointer;
+    filter: drop-shadow(0px 5px 8px rgba(0,0,0,0.5));
+    transition: transform 0.2s;
+}
+
+#letter:hover {
+    transform: scale(1.1); 
+}
+
+#arrow {
+    width: 80px; /* Tu tamaño ideal de flecha */
+    height: auto;
+    margin-bottom: 5px; /* Separación entre la flecha y la carta */
+    animation: brincarFlecha 0.6s infinite alternate;
+    cursor: pointer;
+    user-select: none;
+    z-index: 101;
+}
+
+/* Animación de caída (Mantenida exactamente en tus 580px) */
+@keyframes caerCarta {
+    0% {
+        top: -200px;
+    }
+    100% {
+        top: 580px; 
+    }
+}
+
+@keyframes brincarFlecha {
+    0% { transform: translateY(0); }
+    100% { transform: translateY(-8px); }
+}
+
+/* ========================================================
+   ESTILOS DE LA NOTA DE LOS ZOMBIS (AJUSTE FINO)
+   ======================================================== */
+#popcap-modal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.75); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    transition: opacity 0.3s ease;
+}
+
+#popcap-modal.hidden {
+    display: none !important;
+    pointer-events: none;
+}
+
+/* Envoltura general alineada al centro */
+.note-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 760px; 
+}
+
+/* Título superior estilo PvZ */
+.note-title {
+    color: #fffb15;
+    font-family: 'Arial Black', Impact, sans-serif;
+    font-size: 32px;
+    text-shadow: 3px 3px 0px #000, -3px -3px 0px #000, 3px -3px 0px #000, -3px 3px 0px #000;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+/* Contenedor del pergamino con corrección de márgenes internos */
+.note-paper {
+    background-image: url("assets/img/CARTAPARAESCRIBIRGOOD.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    width: 2000px;
+    height: 480px;
+
+   
+}
+
+
+/* Contenedor exacto del texto del novio */
+.note-text-content{
+    position:absolute;
+
+    top:250px;
+    left:420px;
+
+    width:500px;
+
+    font-family:"Comic Sans MS","Marker Felt",cursive;
+    font-size:17px;
+    font-weight:bold;
+    line-height:1.45;
+
+    color:#111;
+}
+
+
+.salutation{
+    margin-bottom:15px;
+    font-size:21px;
+}
+
+.body-text{
+    margin-bottom:18px;
+    text-indent:25px;
+}
+
+.signature{
+    text-align:right;
+}
+
+/* NUEVO BOTÓN USANDO TU IMAGEN DE ASSETS */
+#close-btn {
+    background-image: url("assets/img/CONTINUARGOOD.png"); /* ¡Pon aquí el nombre exacto de tu archivo del botón! */
+    background-size: 100% auto;
+    background-position: bottom center; /* Centra la parte café de abajo */
+    background-repeat: no-repeat;
+    width: 800px;  /* Ancho idéntico al de tu captura */
+    height: 80px;  /* Alto del botón café */
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    filter: drop-shadow(0px 4px 5px rgba(0,0,0,0.5));
+    transition: transform 0.1s;
+    margin-top: -80px;
+}
+
+#close-btn:hover {
+    transform: scale(1.03);
+    filter: brightness(1.1) drop-shadow(0px 4px 5px rgba(0,0,0,0.5));
+}
+
+#close-btn:active {
+    transform: scale(0.98);
+}
+/*=========================================
+        PANTALLA DE INICIO
+=========================================*/
+
+#start-screen{
+
+    position:fixed;
+    inset:0;
+
+    background:
+    linear-gradient(rgba(0,0,0,.55),
+                    rgba(0,0,0,.55)),
+    url("assets/img/background.png");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    z-index:9999;
+
+    transition:.6s;
+}
+
+#start-screen.hidden{
+
+    opacity:0;
+    pointer-events:none;
+
+}
+
+#start-content{
+
+    text-align:center;
+
+}
+
+#pvz-logo{
+
+    width: 650px;
+
+    height: auto;
+
+    margin-bottom: 25px;
+
+    filter: drop-shadow(0 8px 8px rgba(0,0,0,.5));
+
+}
+
+
+#hali-title{
+
+    font-family: "Arial Black", Impact, sans-serif;
+
+    font-size:48px;
+
+    color:#ffe66b;
+
+    text-shadow:
+        3px 3px 0 #000,
+        -3px -3px 0 #000,
+        3px -3px 0 #000,
+        -3px 3px 0 #000;
+
+    letter-spacing:1px;
+
+    margin-bottom:10px;
+
+}
+#edition{
+
+    font-family: Arial, sans-serif;
+
+    font-size:24px;
+
+    color:white;
+
+    font-style:italic;
+
+    margin-top:5px;
+
+    margin-bottom:60px;
+
+    opacity:.95;
+
+}
+
+#start-btn{
+
+    background:none;
+
+    border:none;
+
+    color:white;
+
+    font-size:34px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    text-shadow:
+        3px 3px black;
+
+    animation:parpadear 1.1s infinite;
+}
+
+@keyframes parpadear{
+
+    50%{
+
+        opacity:.35;
+
+    }
+
+}
+
+#start-btn:hover{
+
+    transform:scale(1.05);
+
+}
+
+#start-screen.hidden{
+
+    display:none;
+
+}
+.caerCarta {
+
+    animation: caerCarta 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+
+}
+.plant{
+    transform-origin: bottom center;
+}
+
+@keyframes plantDance{
+
+    0%{
+        transform:rotate(-3deg);
+    }
+
+    50%{
+        transform:rotate(3deg);
+    }
+
+    100%{
+        transform:rotate(-3deg);
+    }
+
+}
+
+.sunflower{
+    animation:plantDance 1.5s ease-in-out infinite;
+}
+
+.peashooter{
+    animation:plantDance 2s ease-in-out infinite;
+}
+
+.snowpea{
+    animation:plantDance 2.3s ease-in-out infinite;
+}
+#ending-screen{
+
+    position:fixed;
+    inset:0;
+
+    background:black;
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:white;
+
+    font-family:Arial Black;
+
+    z-index:99999;
+
+    transition:.8s;
+
+}
+
+#ending-screen{
+
+    position:fixed;
+    inset:0;
+
+    background:black;
+
+    display:flex;
+    flex-direction:column;
+
+    justify-content:center;
+    align-items:center;
+
+    color:white;
+
+    font-family:Arial Black;
+
+    z-index:99999;
+opacity:0;
+transition:opacity .8s;
+}
+
+#ending-screen.hidden{
+
+    opacity:0;
+    pointer-events:none;
+
+}
+
+#ending-screen h1{
+
+    font-size:55px;
+
+    margin-bottom:20px;
+
+}
+
+#ending-screen p{
+
+    font-size:25px;
+
+}
